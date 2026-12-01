@@ -3,10 +3,7 @@
 PRD v3(2026-12-01)의 1차(MVP) 기능을 HTML·CSS·JavaScript로 만든 웹앱입니다.
 빌드 도구 없이 파일 그대로 Firebase Hosting에 올리면 됩니다.
 
-## 0. 먼저 데모로 열어 보기
-
-`js/config.js`의 `FIREBASE_CONFIG`가 `null`이면 **데모 모드**로 동작합니다.
-아무 이메일·비밀번호로 로그인되고, 데이터는 그 브라우저 안에만 저장됩니다(테스트용).
+## 0. 로컬에서 열어 보기
 
 내 PC에서 열 때는 파일을 더블클릭하지 말고 작은 웹서버로 여세요. (모듈 방식이라 `file://`에서는 안 열립니다)
 
@@ -31,7 +28,6 @@ python3 -m http.server 8080      # 그리고 브라우저에서 http://localhost
 | `public/js/voice.js` | 음성 안내 (mp3 파일 → 없으면 기기 음성) |
 | `public/js/upload.js` | 올리기, 기기 안 임시 저장(IndexedDB), 자동 재시도 3회 |
 | `public/js/store-firebase.js` | Firebase Auth·Firestore·Gemini·Apps Script 연결 |
-| `public/js/store-demo.js` | 데모 모드 저장소 |
 | `public/audio/` | 음성 안내 mp3 넣는 곳 (목록은 `audio/README.txt`) |
 | `apps-script/Code.gs` | 사진·음성을 Drive에 저장하는 Apps Script |
 | `firestore.rules` | 보안 규칙 (PRD 10장 + 실습용 `files` 규칙) |

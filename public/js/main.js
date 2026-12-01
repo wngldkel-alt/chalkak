@@ -1,4 +1,4 @@
-// 앱 시작점: 저장소(데모/Firebase)를 고르고, 로그인 상태에 따라 선생님 화면 또는 어린이 모드를 띄운다.
+// 앱 시작점: Firebase 저장소를 초기화하고, 로그인 상태에 따라 선생님 화면 또는 어린이 모드를 띄운다.
 import * as CFG from "./config.js";
 import { $, esc } from "./util.js";
 
@@ -7,9 +7,10 @@ root.innerHTML = '<div class="boot"><div class="boot-logo">📸</div>불러오�
 
 let store;
 try {
-  store = CFG.FIREBASE_CONFIG
-    ? await (await import("./store-firebase.js")).createFirebaseStore(CFG)
-    : await (await import("./store-demo.js")).createDemoStore();
+  if (!CFG.FIREBASE_CONFIG) {
+    throw new Error("public/js/config.js에 FIREBASE_CONFIG를 입력해 주세요.");
+  }
+  store = await (await import("./store-firebase.js")).createFirebaseStore(CFG);
 } catch (e) {
   root.innerHTML = `<div class="boot error">앱을 시작하지 못했어요.<br><small>${esc(e.message)}</small><br><small>config.js 설정과 인터넷 연결을 확인해 주세요.</small></div>`;
   throw e;

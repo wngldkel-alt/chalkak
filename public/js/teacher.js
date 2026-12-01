@@ -6,7 +6,6 @@ import { LINES, say } from "./voice.js";
 
 // ================= 로그인 (F1) =================
 export function renderLogin(root, ctx) {
-  const demo = ctx.store.mode === "demo";
   root.innerHTML = `
   <div class="login-wrap">
     <div class="login-card">
@@ -14,7 +13,6 @@ export function renderLogin(root, ctx) {
       <h1>찰칵! 생명탐험대</h1>
       <p class="sub">사진과 목소리로 자연 속 생물을 기록하는 어린이 관찰일지</p>
       ${isInAppBrowser() ? `<div class="notice warn">카카오톡 등 앱 안의 브라우저에서는 마이크가 막힐 수 있어요. <b>Safari나 Chrome으로 열어 주세요.</b> (오른쪽 위 메뉴 → 다른 브라우저로 열기)</div>` : ""}
-      ${demo ? `<div class="notice">지금은 <b>데모 모드</b>예요. 아무 이메일·비밀번호로 들어갈 수 있고, 데이터는 이 브라우저 안에만 저장돼요. 실제 운영은 <code>js/config.js</code>에 Firebase 설정을 넣어 주세요.</div>` : ""}
       <form id="login-form">
         <label>이메일<input name="email" type="email" required autocomplete="username" placeholder="teacher@example.com"></label>
         <label>비밀번호<input name="pw" type="password" required minlength="6" autocomplete="current-password" placeholder="6자 이상"></label>
@@ -72,7 +70,6 @@ let shellCleanup = [];
 export function mountTeacher(root, ctx) {
   shellCleanup.forEach((f) => f());
   shellCleanup = [];
-  const demo = ctx.store.mode === "demo";
   root.innerHTML = `
   <div class="t-shell">
     <aside class="t-nav">
@@ -85,7 +82,6 @@ export function mountTeacher(root, ctx) {
         <small>${esc(ctx.user?.email)}</small>
         <button class="btn ghost sm" id="logout">로그아웃</button>
       </div>
-      ${demo ? '<div class="demo-badge">데모 모드</div>' : ""}
     </aside>
     <main class="t-main" id="t-main"></main>
   </div>`;
@@ -680,8 +676,7 @@ function pageSettings(main, ctx) {
         <p class="muted small"><code>public/audio/키.mp3</code> 파일을 넣으면 그 녹음이 나오고, 없으면 기기 음성으로 읽어요. (버튼에 마우스를 올리면 파일 이름이 보여요)</p>
       </section>
       <section class="panel"><h2>앱 정보</h2>
-        <p>저장 방식: <b>${store.mode === "demo" ? "데모 모드 (이 브라우저 안)" : store.useDrive ? "Firebase + Apps Script(Google Drive)" : "Firebase (사진·음성을 Firestore에 직접 저장하는 실습 방식)"}</b></p>
-        ${store.mode === "demo" ? `<button class="btn danger" id="demo-reset">데모 데이터 모두 지우기</button>` : ""}
+        <p>저장 방식: <b>${store.useDrive ? "Firebase + Apps Script(Google Drive)" : "Firebase (사진·음성을 Firestore에 직접 저장하는 실습 방식)"}</b></p>
       </section>
     </div>`;
 
@@ -710,12 +705,6 @@ function pageSettings(main, ctx) {
     toast("보관 기간을 저장했어요.", "ok");
   };
   $$(".voice-list button").forEach((b) => (b.onclick = () => say(b.dataset.k)));
-  $("#demo-reset")?.addEventListener("click", async () => {
-    if (!(await confirmBox("데모 데이터를 모두 지울까요?", "모두 지우기", true))) return;
-    localStorage.removeItem("chalkak-demo-db");
-    indexedDB.deleteDatabase("chalkak-demo-files");
-    location.reload();
-  });
 
   $("#find-old")?.addEventListener("click", async () => {
     const years = ctx.teacher.retentionYears || 1;

@@ -98,7 +98,6 @@ label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .me { margin-top: auto; font-size: 13px; display: grid; gap: 4px; border-top: 1px solid #34405F; padding-top: 12px; }
 .me small { color: #8D97AC; word-break: break-all; }
 .me .btn { color: #DCE2EE; border-color: #3E4B6E; justify-self: start; }
-.demo-badge { background: #FFD66B; color: var(--navy); font-size: 12px; font-weight: 700; text-align: center; border-radius: 8px; padding: 4px; }
 .t-main { padding: 28px 32px 60px; min-width: 0; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 .page-head h1 { margin: 0; font-size: 24px; color: var(--navy); }
